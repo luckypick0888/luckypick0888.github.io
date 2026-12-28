@@ -30,7 +30,7 @@
 
   --radius: 16px;
   --radius-sm: 10px;
-  --wrap: 880px;
+  --wrap: 960px;
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
 }
@@ -172,7 +172,7 @@ main h1, main h2 {
 
 /* ---------- Today TOP 3 cards ---------- */
 .zodiac-grid { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 16px; }
-@media (min-width: 820px) { .zodiac-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 820px) { .zodiac-grid { grid-template-columns: repeat(3, 1fr); } .z-numbers .ball { --size: 38px; } }
 
 .z-card {
   position: relative; padding: 20px 18px 18px; border-radius: var(--radius);
@@ -194,7 +194,7 @@ main h1, main h2 {
   width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center;
   font-size: 1.45rem; background: var(--surface-2);
 }
-.z-name { margin: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.z-name { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
 .z-name small { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
 .z-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
 .z-tag { font-size: 0.76rem; font-weight: 600; color: var(--accent); }
@@ -522,4 +522,8 @@ main h1, main h2 {
   .weekly-label { width: 42px; }
   .weekly-meta { margin-left: 0; width: 100%; }
   .z-card { padding: 16px 14px; }
+  .z-numbers .ball { --size: 40px; }
+}
+@media (max-width: 360px) {
+  .z-numbers .ball { --size: 36px; }
 }
