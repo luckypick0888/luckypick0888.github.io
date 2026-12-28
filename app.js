@@ -802,8 +802,8 @@
       var c = counts[e];
       var weak = analysis.primary.indexOf(e) !== -1;
       var pct = Math.round((c / total) * 100);
-      var width = Math.max(4, Math.round((c / maxCount) * 100));
-      return '<div class="el-row' + (weak ? ' weak' : '') + '">' +
+      var width = c === 0 ? 0 : Math.max(4, Math.round((c / maxCount) * 100));
+      return '<div class="el-row' + (weak ? ' weak' : '') + '"' + (weak ? ' data-weak="' + L('부족', 'Lacking') + '"' : '') + '>' +
         '<span class="el-name ' + elClass(e) + '">' + elName(e) + ' ' + EL_HANJA[e] + '</span>' +
         '<div class="el-track"><div class="el-fill ' + EL_CLASS[e] + '" style="width:' + width + '%"></div></div>' +
         '<span class="el-count">' + L(c + '개 · ' + pct + '%', c + ' · ' + pct + '%') + '</span>' +
@@ -1226,10 +1226,12 @@
       roundRectPath(ctx, px + 92, rowY - 12, 660, 24, 12);
       ctx.fillStyle = CARD.line;
       ctx.fill();
-      var fw = Math.max(14, Math.round((c / maxCount) * 660));
-      roundRectPath(ctx, px + 92, rowY - 12, fw, 24, 12);
-      ctx.fillStyle = barColors[e];
-      ctx.fill();
+      var fw = c === 0 ? 0 : Math.max(14, Math.round((c / maxCount) * 660));
+      if (fw > 0) {
+        roundRectPath(ctx, px + 92, rowY - 12, fw, 24, 12);
+        ctx.fillStyle = barColors[e];
+        ctx.fill();
+      }
       ctx.fillStyle = CARD.ink2;
       ctx.font = '600 24px "Pretendard Variable", Pretendard, sans-serif';
       ctx.textAlign = 'right';
@@ -1561,10 +1563,14 @@
       history.replaceState(null, '', url.pathname + url.search + url.hash);
     } catch (e) {}
     applyStaticI18n();
+    dailyState = buildDaily(dailyState ? dailyState.today : getTodayInfo(new Date()));
     renderToday();
     renderStats();
     syncCalendarUI();
-    if (lastInput && personalState) renderPersonal(personalState);
+    if (lastInput && personalState) {
+      personalState = computePersonal(lastInput, personalState.solar, personalNonce);
+      renderPersonal(personalState);
+    }
   }
 
   /* ------------------------------------------------------------------------
