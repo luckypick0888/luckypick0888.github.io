@@ -89,15 +89,15 @@
   var ZODIAC_EN = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'];
   var EL_EN = { 목: 'Wood', 화: 'Fire', 토: 'Earth', 금: 'Metal', 수: 'Water' };
   var EL_INFO_EN = {
-    목: { color: 'Teal · Green', hex: '#0F766E', dir: 'East', desc: 'growth and new beginnings',
+    목: { color: 'Teal · Green', hex: '#5BC49A', dir: 'East', desc: 'growth and new beginnings',
       advice: 'A good day for fresh starts and learning. One small try can set a big flow in motion.' },
-    화: { color: 'Red · Coral', hex: '#DC2626', dir: 'South', desc: 'passion and expression',
+    화: { color: 'Red · Coral', hex: '#F0716B', dir: 'South', desc: 'passion and expression',
       advice: 'Passion and expression come alive today. Sharing how you feel brings luck.' },
-    토: { color: 'Gold · Mustard', hex: '#B45309', dir: 'Center · Southwest', desc: 'stability and balance',
+    토: { color: 'Gold · Mustard', hex: '#E3B04B', dir: 'Center · Southwest', desc: 'stability and balance',
       advice: 'Stay steady and centered and luck builds up. You do well connecting people.' },
-    금: { color: 'White · Silver', hex: '#6B7280', dir: 'West', desc: 'decisiveness and order',
+    금: { color: 'White · Silver', hex: '#C9D2E0', dir: 'West', desc: 'decisiveness and order',
       advice: 'A good day to clear what you put off and decide cleanly. Sharp judgment shines.' },
-    수: { color: 'Navy · Blue', hex: '#2563EB', dir: 'North', desc: 'wisdom and flexibility',
+    수: { color: 'Navy · Blue', hex: '#6C9BFF', dir: 'North', desc: 'wisdom and flexibility',
       advice: 'Opportunity comes when you read the flow and move with it. Intuition is clear today.' }
   };
   var WEEKDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -161,7 +161,7 @@
     female: 'Female',
     submitBtn: 'Get my numbers',
     formNote: 'Your input stays in this browser only — nothing is sent to a server. Lunar dates use the KARI conversion table.',
-    statsSummary: 'Past draw statistics & filter rules',
+    statsSummary: 'Full-history draw analysis & filter rules',
     freqTitle: 'Draw frequency by number',
     freqTag: 'draws 1–1256',
     mostFreq: 'Most drawn',
@@ -171,7 +171,7 @@
     footerDisclaimer: 'For entertainment & statistical reference only. Not affiliated with Donghaeng Lottery; no prize guarantee. Lotto 6/45 draws are independent — every combination has the same chance. Gambling support (Korea): 1336.',
     footerAbout: 'About',
     footerPrivacy: 'Privacy Policy',
-    footerData: 'Data: draws 1–1256 (2026-12-26)'
+    footerData: 'Full-history draw analysis · updated 2026-12-26'
   };
   var STATIC_HTML_EN = {
     todayTitle: 'Today’s Lucky Zodiacs <span class="gold">TOP 3</span>',
@@ -868,7 +868,7 @@
 
     wrap.innerHTML = '' +
       '<section class="result-block">' +
-        '<div class="result-head"><h3>' + L('내 번호 추천', 'Your numbers') + '</h3><span class="sub">' + L('사주 오행 가중 + 1~' + DATA.updatedRound + '회 통계 필터 통과 조합', 'Weighted by your Saju elements · passed 1–' + DATA.updatedRound + ' statistical filters') + '</span></div>' +
+        '<div class="result-head"><h3>' + L('내 번호 추천', 'Your numbers') + '</h3><span class="sub">' + L('사주 오행 가중 + 전 회차 당첨번호 분석 필터 통과 조합', 'Weighted by your Saju elements · full-history draw analysis filters passed') + '</span></div>' +
         '<div class="games-grid">' +
           '<div class="game-card">' +
             '<div class="game-title"><h4>' + L('오늘의 픽 · 1게임', 'Today’s Pick · 1 game') + '</h4><span class="when">' + today.m + '/' + today.d + ' (' + dowName(today.dow) + ')' + L(' 일진 반영', ' · today’s day energy') + '</span></div>' +
@@ -967,16 +967,19 @@
      ------------------------------------------------------------------------ */
   var CARD = {
     W: 1080, H: 1920,
-    bg: '#F4F6F5', surface: '#FFFFFF', surface2: '#F9FAFB',
-    ink: '#111827', ink2: '#374151', muted: '#6B7280', faint: '#9CA3AF',
-    line: '#E5E7EB', accent: '#0F766E', accentSoft: '#E8F4F1', accentBorder: '#BFE0D9'
+    bg: '#1E2024', bg1: '#2A2D32', bg2: '#1E2024',
+    surface: '#2F333A', surfaceHi: '#343840', surfaceLo: '#2A2E35', inset: '#23262B',
+    ink: '#F3F4F6', ink2: '#B0B5BD', muted: '#8B929C', faint: '#7A818B',
+    line: 'rgba(255,255,255,0.12)', lineSoft: 'rgba(255,255,255,0.07)',
+    accent: '#D4B982', accentSoft: 'rgba(212,185,130,0.14)', accentBorder: 'rgba(212,185,130,0.42)'
   };
+  // Satin metal 5 colours — identical to the @luckypick0888 Instagram balls
   var BALL_COLORS = {
-    c1: ['#F2B705', '#3B2A00'],
-    c2: ['#2F80ED', '#ffffff'],
-    c3: ['#EB5757', '#ffffff'],
-    c4: ['#6B7280', '#ffffff'],
-    c5: ['#27AE60', '#ffffff']
+    c1: ['#F3E5C2', '#D4B982', '#A98C5B', '#2A2110'],
+    c2: ['#D0DAE5', '#93A7BC', '#6C8197', '#0E151E'],
+    c3: ['#E8B8AD', '#B8806F', '#8C5C50', '#1D0D0A'],
+    c4: ['#D8DCE2', '#A1A8B1', '#7A828C', '#13171C'],
+    c5: ['#CCD3B8', '#919B7A', '#69735A', '#12160E']
   };
 
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -996,13 +999,21 @@
 
   function drawBall(ctx, cx, cy, r, n) {
     var cols = BALL_COLORS[ballClass(n)];
+    var gx = cx - r * 0.32, gy = cy - r * 0.44;
+    var g = ctx.createRadialGradient(gx, gy, 0, gx, gy, r * 1.02);
+    g.addColorStop(0, cols[0]);
+    g.addColorStop(0.56, cols[1]);
+    g.addColorStop(1, cols[2]);
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = cols[0];
+    ctx.fillStyle = g;
     ctx.fill();
+    ctx.lineWidth = Math.max(1, r * 0.045);
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.stroke();
     ctx.restore();
-    ctx.fillStyle = cols[1];
+    ctx.fillStyle = cols[3];
     ctx.font = '800 ' + Math.round(r * 0.86) + 'px "Pretendard Variable", Pretendard, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -1045,12 +1056,27 @@
     return lines.length;
   }
 
+  function fillSlateCard(ctx, x, y, w, h, r) {
+    roundRectPath(ctx, x, y, w, h, r);
+    var g = ctx.createLinearGradient(0, y, 0, y + h);
+    g.addColorStop(0, CARD.surfaceHi);
+    g.addColorStop(1, CARD.surfaceLo);
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
+
   function drawCardBackground(ctx) {
     var W = CARD.W, H = CARD.H;
-    ctx.fillStyle = CARD.bg;
+    var bg = ctx.createLinearGradient(0, 0, W * 0.35, H);
+    bg.addColorStop(0, CARD.bg1);
+    bg.addColorStop(1, CARD.bg2);
+    ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
     roundRectPath(ctx, 40, 40, W - 80, H - 80, 44);
-    ctx.fillStyle = CARD.surface;
+    var cg = ctx.createLinearGradient(0, 40, 0, H - 40);
+    cg.addColorStop(0, CARD.surfaceHi);
+    cg.addColorStop(1, CARD.surfaceLo);
+    ctx.fillStyle = cg;
     ctx.fill();
     ctx.strokeStyle = CARD.line;
     ctx.lineWidth = 2;
@@ -1108,7 +1134,7 @@
       ctx.fillText('For entertainment & statistical reference only. Not affiliated with Donghaeng Lottery;', CARD.W / 2, 1800);
       ctx.fillText('no prize guarantee.', CARD.W / 2, 1832);
     } else {
-      ctx.fillText('본 서비스는 사주 오행 풀이와 역대 당첨번호 통계에 기반한 재미·참고용 번호 생성 도구입니다.', CARD.W / 2, 1800);
+      ctx.fillText('본 서비스는 사주 오행 풀이와 전 회차 당첨번호 분석에 기반한 재미·참고용 번호 생성 도구입니다.', CARD.W / 2, 1800);
       ctx.fillText('복권 판매·대행이나 당첨 보장을 하지 않습니다.', CARD.W / 2, 1832);
     }
   }
@@ -1124,15 +1150,13 @@
     var x = 76, w = 928, h = 372, gap = 22, y0 = 388;
     dailyState.top.forEach(function (z, i) {
       var y = y0 + i * (h + gap);
-      roundRectPath(ctx, x, y, w, h, 28);
-      ctx.fillStyle = i === 0 ? CARD.accentSoft : CARD.surface2;
-      ctx.fill();
-      ctx.strokeStyle = i === 0 ? CARD.accent : CARD.line;
+      fillSlateCard(ctx, x, y, w, h, 28);
+      ctx.strokeStyle = i === 0 ? CARD.accentBorder : CARD.line;
       ctx.lineWidth = i === 0 ? 3 : 2;
       ctx.stroke();
 
       // rank
-      ctx.fillStyle = CARD.accent;
+      ctx.fillStyle = i === 0 ? CARD.accent : CARD.ink2;
       ctx.font = '800 27px "Pretendard Variable", Pretendard, sans-serif';
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText('TOP ' + (i + 1), x + 34, y + 52);
@@ -1151,7 +1175,7 @@
       ctx.font = '600 24px "Pretendard Variable", Pretendard, sans-serif';
       ctx.fillText(BRANCHES_H[z.branch] + ' · ' + elName(z.element) + '(' + z.elementHanja + ') · ' + L('합 ', 'sum ') + z.info.sum, x + 34, y + 248);
 
-      ctx.fillStyle = CARD.accent;
+      ctx.fillStyle = i === 0 ? CARD.accent : CARD.ink2;
       ctx.font = '700 24px "Pretendard Variable", Pretendard, sans-serif';
       ctx.fillText(z.mainTag, x + 34, y + 300);
 
@@ -1197,7 +1221,7 @@
     pillarDefs.forEach(function (def, i) {
       var x = px + i * (pw + pgap);
       roundRectPath(ctx, x, py, pw, ph, 20);
-      ctx.fillStyle = CARD.surface2;
+      ctx.fillStyle = CARD.inset;
       ctx.fill();
       ctx.strokeStyle = CARD.line;
       ctx.lineWidth = 2;
@@ -1238,7 +1262,7 @@
     ctx.fillText(defText, px + elHeadW + 28, by + 2);
 
     var maxCount = Math.max.apply(null, ELS.map(function (e) { return counts[e]; })) || 1;
-    var barColors = { 목: '#0F766E', 화: '#DC2626', 토: '#B45309', 금: '#6B7280', 수: '#2563EB' };
+    var barColors = { 목: '#5BC49A', 화: '#E0746C', 토: '#D9AE5C', 금: '#A9B2BE', 수: '#7C9FE0' };
     var rowY = 642;
     ELS.forEach(function (e) {
       var c = counts[e];
@@ -1249,7 +1273,7 @@
       var trackX = px + (isEn() ? 150 : 92);
       var trackW = isEn() ? 600 : 660;
       roundRectPath(ctx, trackX, rowY - 12, trackW, 24, 12);
-      ctx.fillStyle = CARD.line;
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
       ctx.fill();
       var fw = c === 0 ? 0 : Math.max(14, Math.round((c / maxCount) * trackW));
       if (fw > 0) {

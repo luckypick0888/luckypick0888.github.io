@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>LuckyPick Today — 오늘의 사주로또 · 무료 로또 번호 추천</title>
-  <meta name="description" content="오늘의 일진(60갑자)으로 보는 대박 띠 TOP 3와 내 사주팔자 오행(목·화·토·금·수)에 맞춘 로또 6/45 번호 추천. 띠별 번호는 이번 주 회차 내내 고정, 운세는 매일 갱신. 재미·참고용 번호 생성 도구이며 복권 판매·대행이나 당첨을 보장하지 않습니다.">
+  <meta name="description" content="오늘의 일진(60갑자)으로 보는 대박 띠 TOP 3와 전 회차 당첨번호 분석, 내 사주팔자 오행(목·화·토·금·수)에 맞춘 로또 6/45 번호 추천. 띠별 번호는 이번 주 회차 내내 고정, 운세는 매일 갱신. 재미·참고용 번호 생성 도구이며 복권 판매·대행이나 당첨을 보장하지 않습니다.">
   <meta name="keywords" content="사주로또, 오늘의 로또번호, 로또 번호 추천, 사주팔자, 오행, 일진, 대박 띠, 로또 통계">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://luckypick0888.github.io/">
-  <meta name="theme-color" content="#FAFAFA">
+  <meta name="theme-color" content="#1E2024">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
@@ -31,7 +31,7 @@
   <!-- Pretendard (official CDN, variable dynamic subset) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -42,7 +42,7 @@
     "applicationCategory": "EntertainmentApplication",
     "operatingSystem": "Any",
     "inLanguage": "ko",
-    "description": "사주 오행 풀이와 역대 로또 6/45 당첨번호 통계에 기반한 재미·참고용 번호 생성 도구. 복권 판매·대행이나 당첨 보장을 하지 않습니다.",
+    "description": "사주 오행 풀이와 전 회차 로또 6/45 당첨번호 분석에 기반한 재미·참고용 번호 생성 도구. 복권 판매·대행이나 당첨 보장을 하지 않습니다.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
   }
   </script>
@@ -53,7 +53,23 @@
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="LuckyPick Today 홈">
-        <span class="brand-orb" aria-hidden="true"></span>
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <radialGradient id="lp-metal" cx="34%" cy="28%" r="85%">
+              <stop offset="0" stop-color="#636A76"/><stop offset=".55" stop-color="#353A42"/><stop offset="1" stop-color="#14171B"/>
+            </radialGradient>
+            <linearGradient id="lp-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F2E3BE"/><stop offset=".48" stop-color="#D4B982"/><stop offset="1" stop-color="#A98C5B"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#lp-metal)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+          <g transform="translate(32 34) scale(0.2)" fill="url(#lp-gold)">
+            <path d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(90)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(180)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(270)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+          </g>
+        </svg>
         <span class="brand-text">LuckyPick <em>Today</em></span>
       </a>
       <div class="header-right">
@@ -177,7 +193,7 @@
     <section class="section" id="stats" style="padding-top:0">
       <div class="wrap">
         <details class="more">
-          <summary data-i18n="statsSummary">역대 당첨번호 통계 · 추천 기준 보기</summary>
+          <summary data-i18n="statsSummary">전 회차 당첨번호 분석 · 추천 기준 보기</summary>
           <div class="more-body">
             <p class="section-sub" style="margin-top:0" data-i18n-html="statsIntro">번호 추천 엔진이 적용하는 필터와 <span id="statBasis">제1회~제1256회</span> 당첨번호 분포예요. 로또는 매 회차 독립시행이라 통계는 다음 회차를 예측하는 근거가 아닙니다.</p>
 
@@ -220,12 +236,28 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-brand">
-        <span class="brand-orb" aria-hidden="true"></span>
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <radialGradient id="lp-metal" cx="34%" cy="28%" r="85%">
+              <stop offset="0" stop-color="#636A76"/><stop offset=".55" stop-color="#353A42"/><stop offset="1" stop-color="#14171B"/>
+            </radialGradient>
+            <linearGradient id="lp-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F2E3BE"/><stop offset=".48" stop-color="#D4B982"/><stop offset="1" stop-color="#A98C5B"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#lp-metal)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+          <g transform="translate(32 34) scale(0.2)" fill="url(#lp-gold)">
+            <path d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(90)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(180)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(270)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+          </g>
+        </svg>
         <span>LuckyPick <em>Today</em></span>
       </div>
-      <p class="footer-disclaimer" data-i18n="footerDisclaimer">본 서비스는 사주 오행 풀이와 역대 당첨번호 통계에 기반한 재미·참고용 번호 생성 도구입니다. 복권 판매·대행이나 당첨 보장을 하지 않습니다. 로또 6/45는 매 회차 독립시행이며 어떤 조합도 당첨 확률은 같습니다. 도박 문제 상담: 한국도박문제예방치유원 1336.</p>
+      <p class="footer-disclaimer" data-i18n="footerDisclaimer">본 서비스는 사주 오행 풀이와 전 회차 당첨번호 분석에 기반한 재미·참고용 번호 생성 도구입니다. 복권 판매·대행이나 당첨 보장을 하지 않습니다. 로또 6/45는 매 회차 독립시행이며 어떤 조합도 당첨 확률은 같습니다. 도박 문제 상담: 한국도박문제예방치유원 1336.</p>
       <p class="footer-meta">
-        <a href="about.html" data-i18n="footerAbout">사이트 소개</a> · <a href="privacy.html" data-i18n="footerPrivacy">개인정보 처리방침</a> · <span data-i18n="footerData">데이터 기준: 제1회~제1256회 (2026-12-26)</span> ·
+        <a href="about.html" data-i18n="footerAbout">사이트 소개</a> · <a href="privacy.html" data-i18n="footerPrivacy">개인정보 처리방침</a> · <span data-i18n="footerData">전 회차 당첨번호 분석 · 최근 갱신 2026-12-26</span> ·
         <span id="footerYear">2026</span> LuckyPick Today
       </p>
     </div>
@@ -239,6 +271,6 @@
 
   <script src="vendor/klc.min.js?v=1"></script>
   <script src="data.js?v=2"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

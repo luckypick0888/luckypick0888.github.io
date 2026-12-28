@@ -4,24 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>사이트 소개 — LuckyPick Today</title>
-  <meta name="description" content="LuckyPick Today(오늘의 사주로또) 소개 — 사주 오행 풀이와 로또 6/45 역대 당첨번호 통계로 재미·참고용 번호를 만드는 무료 도구입니다.">
+  <meta name="description" content="LuckyPick Today(오늘의 사주로또) 소개 — 사주 오행 풀이와 로또 6/45 전 회차 당첨번호 분석으로 재미·참고용 번호를 만드는 무료 도구입니다.">
   <link rel="canonical" href="https://luckypick0888.github.io/about.html">
-  <meta name="theme-color" content="#FAFAFA">
+  <meta name="theme-color" content="#1E2024">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="LuckyPick Today 홈">
-        <span class="brand-orb" aria-hidden="true"></span>
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <radialGradient id="lp-metal" cx="34%" cy="28%" r="85%">
+              <stop offset="0" stop-color="#636A76"/><stop offset=".55" stop-color="#353A42"/><stop offset="1" stop-color="#14171B"/>
+            </radialGradient>
+            <linearGradient id="lp-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F2E3BE"/><stop offset=".48" stop-color="#D4B982"/><stop offset="1" stop-color="#A98C5B"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#lp-metal)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+          <g transform="translate(32 34) scale(0.2)" fill="url(#lp-gold)">
+            <path d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(90)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(180)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(270)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+          </g>
+        </svg>
         <span class="brand-text">LuckyPick <em>Today</em></span>
       </a>
       <nav class="nav" aria-label="주요 페이지">
         <a href="index.html#today">오늘의 픽</a>
         <a href="index.html#saju">내 사주 번호</a>
-        <a href="index.html#stats">역대 통계</a>
+        <a href="index.html#stats">전 회차 분석</a>
       </nav>
     </div>
   </header>
@@ -34,13 +50,13 @@
 
         <div class="about-card" style="margin-bottom:16px;">
           <h2>무엇을 하는 사이트인가요?</h2>
-          <p>전통 명리에서 쓰는 <strong>60갑자 일진</strong>과 <strong>오행(목·화·토·금·수)</strong> 개념, 그리고 로또 6/45의 공개된 <strong>역대 당첨번호 통계(제1회~제1256회)</strong>를 결합해 번호를 만들어 주는 무료 도구입니다. 모든 계산은 방문자의 브라우저 안에서만 이뤄지고, 결과는 재미와 참고용입니다.</p>
+          <p>전통 명리에서 쓰는 <strong>60갑자 일진</strong>과 <strong>오행(목·화·토·금·수)</strong> 개념, 그리고 로또 6/45의 공개된 <strong>전 회차 당첨번호 분석</strong>을 결합해 번호를 만들어 주는 무료 도구입니다. 모든 계산은 방문자의 브라우저 안에서만 이뤄지고, 결과는 재미와 참고용입니다.</p>
 
           <h2 style="margin-top:22px;">주요 기능</h2>
           <ul class="about-list">
-            <li><strong>오늘의 픽</strong> — 서울 시간(KST) 기준 오늘의 일진(60갑자)을 계산해 육합·삼합·상생으로 기운이 열리는 <strong>대박 띠 TOP 3</strong>, 띠별 추천 번호 1게임, 행운의 색·방향·조언을 보여 줍니다. <strong>띠별 추천 번호는 이번 주 로또 회차(일요일~토요일, 예: 제1257회) 기준으로 고정</strong>되어 같은 주에는 1주일 내내 같은 번호가 나오고, TOP 3 띠·운세·행운의 색과 방향은 매일 자정 자동으로 바뀝니다.</li>
+            <li><strong>오늘의 픽</strong> — 서울 시간(KST) 기준 오늘의 일진(60갑자)을 계산해 육합·삼합·상생으로 기운이 열리는 <strong>대박 띠 TOP 3</strong>, 띠별 추천 번호 1게임, 행운의 색·방향·조언을 보여 줍니다. <strong>띠별 추천 번호는 이번 주 로또 회차(일요일~토요일) 기준으로 고정</strong>되어 같은 주에는 1주일 내내 같은 번호가 나오고, TOP 3 띠·운세·행운의 색과 방향은 매일 자정 자동으로 바뀝니다.</li>
             <li><strong>내 사주팔자 번호 생성기</strong> — 양력/음력(윤달 포함) 생년월일과 12시진 출생 시간, 성별을 입력하면 년·월·일·시주 사주팔자와 오행 비율을 분석하고, 부족한 오행(용신 후보)을 채워주는 번호에 가중치를 둡니다. 음력 변환은 한국천문연구원(KARI) 기준 변환표(<code>korean-lunar-calendar</code>, MIT)를 사용합니다.</li>
-            <li><strong>번호 추천 엔진</strong> — 사주의 부족 오행(수 1·6 / 화 2·7 / 목 3·8 / 금 4·9 / 토 5·0) 가중치에 실제 역대 당첨번호 통계 필터(3~4개 구간 분포, 홀:짝 2:4~4:2, 고:저 2:4~4:2, 총합 100~175, 3연번 제외)를 결합해 오늘 일진 기준의 <strong>오늘의 픽 1게임</strong>과 이번 주 회차 기준의 <strong>추천 5게임</strong>을 만듭니다.</li>
+            <li><strong>번호 추천 엔진</strong> — 사주의 부족 오행(수 1·6 / 화 2·7 / 목 3·8 / 금 4·9 / 토 5·0) 가중치에 실제 전 회차 당첨번호 분석 필터(3~4개 구간 분포, 홀:짝 2:4~4:2, 고:저 2:4~4:2, 총합 100~175, 3연번 제외)를 결합해 오늘 일진 기준의 <strong>오늘의 픽 1게임</strong>과 이번 주 회차 기준의 <strong>추천 5게임</strong>을 만듭니다.</li>
             <li><strong>결과 카드 저장·공유</strong> — 인스타그램 스토리·카카오톡 공유에 좋은 1080×1920 PNG 카드를 만들 수 있습니다. 카드 그림도 브라우저에서 직접 그립니다.</li>
           </ul>
 
@@ -55,13 +71,13 @@
 
           <h2 style="margin-top:22px;">데이터 출처</h2>
           <ul class="about-list">
-            <li>로또 당첨번호 제1회~제1255회: 공개 데이터셋 3종(<code>smok95/lotto</code>, <code>JunKwon91/lotto-data</code>, <code>cashlogy.kr</code>) 전수 대조.</li>
-            <li>제1256회(2026-12-26 추첨): 공식 당첨번호 9, 10, 15, 21, 23, 40 / 보너스 28.</li>
+            <li>로또 당첨번호 전 회차: 공개 데이터셋 3종(<code>smok95/lotto</code>, <code>JunKwon91/lotto-data</code>, <code>cashlogy.kr</code>) 전수 대조 후, 매주 토요일 추첨 후 최신 회차 공식 당첨번호를 반영합니다.</li>
+            <li>최근 반영: 2026-12-26 추첨 공식 당첨번호 9, 10, 15, 21, 23, 40 / 보너스 28.</li>
             <li>음력 변환: <code>korean-lunar-calendar</code> (MIT License, KARI 기준).</li>
             <li>폰트: Pretendard (SIL Open Font License).</li>
           </ul>
 
-          <p class="disclaimer-strong" style="margin-top:20px;">본 서비스는 사주 오행 풀이와 역대 당첨번호 통계에 기반한 재미·참고용 번호 생성 도구입니다. 복권 판매·대행이나 당첨 보장을 하지 않습니다.</p>
+          <p class="disclaimer-strong" style="margin-top:20px;">본 서비스는 사주 오행 풀이와 전 회차 당첨번호 분석에 기반한 재미·참고용 번호 생성 도구입니다. 복권 판매·대행이나 당첨 보장을 하지 않습니다.</p>
           <p style="margin-top:12px;">도박 문제로 어려움이 있다면 한국도박문제예방치유원 <strong>1336</strong>으로 상담하세요. 이 사이트는 동행복권 등 어떤 복권 판매처와도 제휴·후원 관계가 없습니다.</p>
           <p><a href="index.html">← 오늘의 사주로또 홈으로</a> · <a href="privacy.html">개인정보 처리방침</a></p>
         </div>
@@ -71,9 +87,25 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-brand"><span class="brand-orb" aria-hidden="true"></span><span>LuckyPick <em>Today</em> · 오늘의 사주로또</span></div>
-      <p class="footer-disclaimer">본 서비스는 사주 오행 풀이와 역대 당첨번호 통계에 기반한 재미·참고용 번호 생성 도구입니다. 복권 판매·대행이나 당첨 보장을 하지 않습니다.</p>
-      <p class="footer-meta"><a href="index.html">홈</a> · <a href="privacy.html">개인정보 처리방침</a> · 데이터 기준: 제1회~제1256회 (2026-12-26) · luckypick0888.github.io · 2026 LuckyPick Today</p>
+      <div class="footer-brand"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <radialGradient id="lp-metal" cx="34%" cy="28%" r="85%">
+              <stop offset="0" stop-color="#636A76"/><stop offset=".55" stop-color="#353A42"/><stop offset="1" stop-color="#14171B"/>
+            </radialGradient>
+            <linearGradient id="lp-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F2E3BE"/><stop offset=".48" stop-color="#D4B982"/><stop offset="1" stop-color="#A98C5B"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#lp-metal)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+          <g transform="translate(32 34) scale(0.2)" fill="url(#lp-gold)">
+            <path d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(90)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(180)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+            <path transform="rotate(270)" d="M0,4 C-28,-14 -42,-42 -24,-58 C-12,-68 0,-58 0,-48 C0,-58 12,-68 24,-58 C42,-42 28,-14 0,4 Z"/>
+          </g>
+        </svg><span>LuckyPick <em>Today</em> · 오늘의 사주로또</span></div>
+      <p class="footer-disclaimer">본 서비스는 사주 오행 풀이와 전 회차 당첨번호 분석에 기반한 재미·참고용 번호 생성 도구입니다. 복권 판매·대행이나 당첨 보장을 하지 않습니다.</p>
+      <p class="footer-meta"><a href="index.html">홈</a> · <a href="privacy.html">개인정보 처리방침</a> · 전 회차 당첨번호 분석 · 최근 갱신 2026-12-26 · luckypick0888.github.io · 2026 LuckyPick Today</p>
     </div>
   </footer>
 </body>
