@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LuckyPick Today — 오늘의 사주로또 · 무료 로또 번호 추천</title>
+  <meta name="description" content="오늘의 일진(60갑자)으로 보는 대박 띠 TOP 3와 내 사주팔자 오행(목·화·토·금·수)에 맞춘 로또 6/45 번호 추천. 띠별 번호는 이번 주 회차 내내 고정, 운세는 매일 갱신. 재미·참고용 번호 생성 도구이며 복권 판매·대행이나 당첨을 보장하지 않습니다.">
+  <meta name="keywords" content="사주로또, 오늘의 로또번호, 로또 번호 추천, 사주팔자, 오행, 일진, 대박 띠, 로또 통계">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://luckypick0888.github.io/">
+  <meta name="theme-color" content="#FAFAFA">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LuckyPick Today">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="LuckyPick Today — 오늘의 사주로또">
+  <meta property="og:description" content="오늘의 일진으로 보는 대박 띠 TOP 3와 내 사주 오행에 맞춘 로또 번호. 재미·참고용 번호 생성 도구입니다.">
+  <meta property="og:url" content="https://luckypick0888.github.io/">
+  <meta property="og:image" content="https://luckypick0888.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LuckyPick Today — 오늘의 사주로또">
+  <meta name="twitter:description" content="오늘의 일진 대박 띠 TOP 3 + 내 사주 오행 로또 번호 추천 (재미·참고용)">
+  <meta name="twitter:image" content="https://luckypick0888.github.io/og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Pretendard (official CDN, variable dynamic subset) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css?v=4">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LuckyPick Today — 오늘의 사주로또",
+    "url": "https://luckypick0888.github.io/",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "사주 오행 풀이와 역대 로또 6/45 당첨번호 통계에 기반한 재미·참고용 번호 생성 도구. 복권 판매·대행이나 당첨 보장을 하지 않습니다.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#saju" data-i18n="skip">내 번호 뽑기로 바로가기</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="LuckyPick Today 홈">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span class="brand-text">LuckyPick <em>Today</em></span>
+      </a>
+      <div class="header-right">
+        <nav class="nav" aria-label="주요 섹션">
+          <a href="#today" data-i18n="navToday">오늘의 픽</a>
+          <a href="#saju" data-i18n="navSaju">내 번호 뽑기</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" id="langKo" data-lang="ko" aria-pressed="true">KR</button>
+          <span class="lang-divider" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" id="langEn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= TODAY ================= -->
+    <section id="today" aria-labelledby="todayTitle">
+      <div class="wrap today-head">
+        <h1 id="todayTitle" data-i18n-html="todayTitle">오늘의 대박 띠 <span class="gold">TOP 3</span></h1>
+        <p class="today-date" id="todayDate">날짜 계산 중…</p>
+        <p class="today-date" id="weekRuleNote">이번 주 띠별 고정 번호 · 오늘의 운세는 매일 갱신</p>
+
+        <div class="ganji-strip" aria-live="polite">
+          <span class="ganji-hanja" id="ganjiHanja">—</span>
+          <span class="ganji-ko" id="ganjiKo">—</span>
+          <span class="chip"><span data-i18n="todayGanjiLabel">오늘 일진</span> <strong id="todayGanjiInline">—</strong></span>
+          <span class="chip" id="todayZodiac">—</span>
+          <span class="chip" id="todayLunar">—</span>
+          <span class="chip" id="todayMonth">—</span>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="zodiac-grid" id="zodiacCards" aria-live="polite"></div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-gold" id="dailySaveBtn" data-i18n="dailySaveBtn">오늘의 픽 카드 저장</button>
+          <button type="button" class="btn btn-ghost" id="dailyShareBtn" data-i18n="dailyShareBtn">공유하기</button>
+        </div>
+
+        <details class="more">
+          <summary data-i18n="summaryToday">오늘 일진 풀이 보기</summary>
+          <div class="more-body">
+            <p class="ganji-desc" id="ganjiDesc">—</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= MY SAJU ================= -->
+    <section class="section" id="saju" aria-labelledby="sajuTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="sajuTitle" data-i18n="sajuTitle">내 생년월일로 번호 뽑기</h2>
+          <p class="section-sub" data-i18n-html="sajuSub">생년월일을 넣으면 <strong>오늘의 픽 1게임 + 이번 주 추천 5게임</strong>을 바로 뽑아드려요.</p>
+        </div>
+
+        <form class="form-card" id="sajuForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <span class="field-label" id="calLabel" data-i18n="calLabel">달력 기준</span>
+              <div class="seg-control" role="radiogroup" aria-labelledby="calLabel">
+                <label class="seg"><input type="radio" name="cal" value="solar" checked><span data-i18n="segSolar">양력</span></label>
+                <label class="seg"><input type="radio" name="cal" value="lunar"><span data-i18n="segLunar">음력</span></label>
+              </div>
+            </div>
+
+            <div class="field field-grow">
+              <label class="field-label" for="birthDate" id="birthLabel">생년월일 (양력)</label>
+              <input class="input" type="date" id="birthDate" name="birthDate" min="1900-01-01" max="2026-12-31" required>
+              <label class="check" id="leapWrap" hidden>
+                <input type="checkbox" id="isLeap"> <span data-i18n="leapText">윤달(윤월)로 태어났어요</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field field-grow">
+              <label class="field-label" for="birthHour" data-i18n="birthHourLabel">태어난 시간 (12시진)</label>
+              <select class="input select" id="birthHour" name="birthHour">
+                <option value="unknown" selected data-i18n="hourUnknown">모름 — 시주 없이 3주(년·월·일)로 계산</option>
+                <option value="0" data-i18n="hour0">자시 子時 · 23:00 ~ 01:00 (쥐)</option>
+                <option value="1" data-i18n="hour1">축시 丑時 · 01:00 ~ 03:00 (소)</option>
+                <option value="2" data-i18n="hour2">인시 寅時 · 03:00 ~ 05:00 (호랑이)</option>
+                <option value="3" data-i18n="hour3">묘시 卯時 · 05:00 ~ 07:00 (토끼)</option>
+                <option value="4" data-i18n="hour4">진시 辰時 · 07:00 ~ 09:00 (용)</option>
+                <option value="5" data-i18n="hour5">사시 巳時 · 09:00 ~ 11:00 (뱀)</option>
+                <option value="6" data-i18n="hour6">오시 午時 · 11:00 ~ 13:00 (말)</option>
+                <option value="7" data-i18n="hour7">미시 未時 · 13:00 ~ 15:00 (양)</option>
+                <option value="8" data-i18n="hour8">신시 申時 · 15:00 ~ 17:00 (원숭이)</option>
+                <option value="9" data-i18n="hour9">유시 酉時 · 17:00 ~ 19:00 (닭)</option>
+                <option value="10" data-i18n="hour10">술시 戌時 · 19:00 ~ 21:00 (개)</option>
+                <option value="11" data-i18n="hour11">해시 亥時 · 21:00 ~ 23:00 (돼지)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <span class="field-label" id="genderLabel" data-i18n="genderLabel">성별</span>
+              <div class="seg-control" role="radiogroup" aria-labelledby="genderLabel">
+                <label class="seg"><input type="radio" name="gender" value="male"><span data-i18n="male">남성</span></label>
+                <label class="seg"><input type="radio" name="gender" value="female"><span data-i18n="female">여성</span></label>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold btn-lg" id="submitBtn" data-i18n="submitBtn">내 번호 뽑기</button>
+            <p class="micro-note" data-i18n="formNote">입력한 정보는 서버로 전송되지 않고 이 브라우저에만 저장돼요. 음력은 한국천문연구원(KARI) 변환표로 계산합니다.</p>
+          </div>
+        </form>
+
+        <div class="result-area" id="sajuResult" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= STATS (collapsed) ================= -->
+    <section class="section" id="stats" style="padding-top:0">
+      <div class="wrap">
+        <details class="more">
+          <summary data-i18n="statsSummary">역대 당첨번호 통계 · 추천 기준 보기</summary>
+          <div class="more-body">
+            <p class="section-sub" style="margin-top:0" data-i18n-html="statsIntro">번호 추천 엔진이 적용하는 필터와 <span id="statBasis">제1회~제1256회</span> 당첨번호 분포예요. 로또는 매 회차 독립시행이라 통계는 다음 회차를 예측하는 근거가 아닙니다.</p>
+
+            <div class="stat-grid" id="statGrid" style="margin-top:14px"></div>
+
+            <div class="stat-panels">
+              <article class="panel">
+                <h3><span data-i18n="freqTitle">번호별 출현 빈도</span> <span class="tag" data-i18n="freqTag">1~1256회</span></h3>
+                <div class="freq-pair">
+                  <div><h4 data-i18n="mostFreq">최다 출현</h4><ol class="rank-list" id="topList"></ol></div>
+                  <div><h4 data-i18n="leastFreq">최소 출현</h4><ol class="rank-list" id="bottomList"></ol></div>
+                </div>
+                <p class="panel-note" data-i18n-html="freqNote">장기 빈도 차이는 우연 범위(표준편차 ±12회) 수준이라, 번호 추천에서는 <strong>±10% 이내의 미세 가중</strong>으로만 반영합니다.</p>
+              </article>
+
+              <article class="panel">
+                <h3 data-i18n="recentTitle">최근 5회 당첨번호</h3>
+                <ul class="recent-list" id="recentList"></ul>
+                <p class="panel-note" data-i18n-html="recentNote">기준: <span id="recentBasis">제1256회 · 2026-12-26</span>. 공개 데이터셋 3종과 전수 대조한 1~1255회 데이터에 제1256회 공식 당첨번호를 더해 집계했습니다.</p>
+              </article>
+            </div>
+
+            <article class="filter-box">
+              <h3 data-i18n="filterTitle">추천 엔진이 적용하는 통계 필터</h3>
+              <ul class="filter-list">
+                <li><span class="dot"></span><div data-i18n-html="filter1"><strong>3~4개 구간 분포</strong> · 1~10 / 11~20 / 21~30 / 31~40 / 41~45 중 3~4개 구간에만 번호가 들어가도록 (실제 84.9%)</div></li>
+                <li><span class="dot"></span><div data-i18n-html="filter2"><strong>홀:짝 2:4 ~ 4:2</strong> · 한쪽으로 치우친 5:1·6:0 제외 (실제 82.5%)</div></li>
+                <li><span class="dot"></span><div data-i18n-html="filter3"><strong>고:저 2:4 ~ 4:2</strong> · 저구간 1~22 / 고구간 23~45 (실제 80.8%)</div></li>
+                <li><span class="dot"></span><div data-i18n-html="filter4"><strong>번호 총합 100~175</strong> · 평균 138.3, 가운데 50%는 117~160 (실제 77.6%)</div></li>
+                <li><span class="dot"></span><div data-i18n-html="filter5"><strong>3연번(예: 12·13·14) 제외</strong> · 연속 3개 이상 포함 조합 제외 (실제 94.6%가 해당)</div></li>
+                <li><span class="dot gold"></span><div data-i18n-html="filter6"><strong>사주 오행 가중</strong> · 부족한 오행의 끝수 번호에 높은 가중 (수 1·6 / 화 2·7 / 목 3·8 / 금 4·9 / 토 5·0)</div></li>
+              </ul>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-brand">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span>LuckyPick <em>Today</em></span>
+      </div>
+      <p class="footer-disclaimer" data-i18n="footerDisclaimer">본 서비스는 사주 오행 풀이와 역대 당첨번호 통계에 기반한 재미·참고용 번호 생성 도구입니다. 복권 판매·대행이나 당첨 보장을 하지 않습니다. 로또 6/45는 매 회차 독립시행이며 어떤 조합도 당첨 확률은 같습니다. 도박 문제 상담: 한국도박문제예방치유원 1336.</p>
+      <p class="footer-meta">
+        <a href="about.html" data-i18n="footerAbout">사이트 소개</a> · <a href="privacy.html" data-i18n="footerPrivacy">개인정보 처리방침</a> · <span data-i18n="footerData">데이터 기준: 제1회~제1256회 (2026-12-26)</span> ·
+        <span id="footerYear">2026</span> LuckyPick Today
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">이 서비스는 번호 계산과 결과 카드 생성을 위해 JavaScript를 사용합니다. 브라우저에서 JavaScript를 켜 주세요.</div>
+  </noscript>
+
+  <script src="vendor/klc.min.js?v=1"></script>
+  <script src="data.js?v=2"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
