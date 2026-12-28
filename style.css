@@ -155,7 +155,7 @@ main h1, main h2 {
 .ganji-ko { font-size: 0.95rem; font-weight: 700; color: var(--ink-2); margin-right: 4px; }
 
 .chip {
-  display: inline-flex; align-items: center;
+  display: inline-flex; align-items: center; gap: 4px;
   font-size: 0.8rem; font-weight: 600; color: var(--ink-2);
   padding: 3px 10px; border-radius: 999px;
   background: var(--surface); border: 1px solid var(--line);
@@ -393,7 +393,7 @@ main h1, main h2 {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 8px;
   border-radius: 8px; background: var(--surface); border: 1px solid var(--line);
 }
-.weekly-label { font-size: 0.78rem; font-weight: 800; color: var(--accent); width: 46px; flex: none; }
+.weekly-label { font-size: 0.78rem; font-weight: 800; color: var(--accent); min-width: 46px; flex: none; white-space: nowrap; }
 .weekly-meta { margin-left: auto; font-size: 0.72rem; color: var(--faint); white-space: nowrap; }
 
 .game-foot { margin: 12px 0 0; font-size: 0.8rem; color: var(--muted); }
@@ -519,7 +519,7 @@ main h1, main h2 {
   .more > .more-body { padding: 0 16px 16px; }
   .el-row { grid-template-columns: 70px 1fr 70px; gap: 6px; }
   .el-name { font-size: 0.78rem; }
-  .weekly-label { width: 42px; }
+  .weekly-label { min-width: 42px; }
   .weekly-meta { margin-left: 0; width: 100%; }
   .z-card { padding: 16px 14px; }
   .z-numbers .ball { --size: 40px; }
