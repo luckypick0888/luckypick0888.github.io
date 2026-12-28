@@ -1011,19 +1011,29 @@
 
   function wrapTextLines(ctx, text, maxWidth) {
     var lines = [];
-    var line = '';
-    for (var i = 0; i < text.length; i++) {
-      var ch = text[i];
-      if (ch === '\n') { lines.push(line); line = ''; continue; }
-      var test = line + ch;
-      if (ctx.measureText(test).width > maxWidth && line) {
-        lines.push(line);
-        line = ch === ' ' ? '' : ch;
+    String(text).split('\n').forEach(function (para) {
+      if (para.indexOf(' ') === -1) {
+        // 한글처럼 띄어쓰기가 없는 경우 글자 단위 줄바꿈
+        var line = '';
+        for (var i = 0; i < para.length; i++) {
+          var ch = para[i];
+          var test = line + ch;
+          if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = ch; }
+          else line = test;
+        }
+        if (line) lines.push(line);
       } else {
-        line = test;
+        // 띄어쓰기가 있는 경우 단어 단위 줄바꿈 (영어 문장이 단어 중간에서 끊기지 않도록)
+        var words = para.split(' ');
+        var cur = '';
+        words.forEach(function (w) {
+          var test = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(test).width > maxWidth && cur) { lines.push(cur); cur = w; }
+          else cur = test;
+        });
+        if (cur) lines.push(cur);
       }
-    }
-    if (line) lines.push(line);
+    });
     return lines;
   }
 
@@ -1056,12 +1066,22 @@
     ctx.fillText('LuckyPick Today', CARD.W / 2, 118);
 
     ctx.fillStyle = CARD.ink;
-    ctx.font = '800 72px "Pretendard Variable", Pretendard, sans-serif';
+    var tSize = 72;
+    ctx.font = '800 ' + tSize + 'px "Pretendard Variable", Pretendard, sans-serif';
+    while (ctx.measureText(title).width > CARD.W - 120 && tSize > 40) {
+      tSize -= 3;
+      ctx.font = '800 ' + tSize + 'px "Pretendard Variable", Pretendard, sans-serif';
+    }
     ctx.fillText(title, CARD.W / 2, 214);
 
     if (subtitle) {
       ctx.fillStyle = CARD.muted;
-      ctx.font = '600 30px "Pretendard Variable", Pretendard, sans-serif';
+      var sSize = 30;
+      ctx.font = '600 ' + sSize + 'px "Pretendard Variable", Pretendard, sans-serif';
+      while (ctx.measureText(subtitle).width > CARD.W - 120 && sSize > 20) {
+        sSize -= 2;
+        ctx.font = '600 ' + sSize + 'px "Pretendard Variable", Pretendard, sans-serif';
+      }
       ctx.fillText(subtitle, CARD.W / 2, 288);
     }
 
@@ -1140,9 +1160,10 @@
       for (var k = 0; k < z.numbers.length; k++) drawBall(ctx, bx + k * 92, by, 38, z.numbers[k]);
 
       // lucky color / dir
+      ctx.textAlign = 'left';
       ctx.fillStyle = CARD.ink2;
-      ctx.font = '700 25px "Pretendard Variable", Pretendard, sans-serif';
-      ctx.fillText(L('행운의 색 ' + z.luckyColor + '  ·  방향 ' + z.luckyDir, 'Lucky color ' + z.luckyColor + '  ·  ' + z.luckyDir), bx - 20, y + 170);
+      ctx.font = '700 ' + (isEn() ? 23 : 25) + 'px "Pretendard Variable", Pretendard, sans-serif';
+      ctx.fillText(L('행운의 색 ' + z.luckyColor + '  ·  방향 ' + z.luckyDir, 'Lucky ' + z.luckyColor + ' · ' + z.luckyDir), bx - 20, y + 170);
 
       // advice
       ctx.fillStyle = CARD.muted;
@@ -1209,10 +1230,12 @@
     var defText = analysis.primary.length
       ? L('부족한 오행: ' + analysis.primary.join(' · '), 'Lacking: ' + analysis.primary.map(elName).join(' · '))
       : L('오행 균형', 'Balanced');
-    ctx.fillText(L('오행 분포', 'Five Elements'), px, by);
+    var elHead = L('오행 분포', 'Five Elements');
+    ctx.fillText(elHead, px, by);
+    var elHeadW = ctx.measureText(elHead).width;
     ctx.fillStyle = CARD.accent;
     ctx.font = '700 26px "Pretendard Variable", Pretendard, sans-serif';
-    ctx.fillText(defText, px + 170, by + 2);
+    ctx.fillText(defText, px + elHeadW + 28, by + 2);
 
     var maxCount = Math.max.apply(null, ELS.map(function (e) { return counts[e]; })) || 1;
     var barColors = { 목: '#0F766E', 화: '#DC2626', 토: '#B45309', 금: '#6B7280', 수: '#2563EB' };
@@ -1223,12 +1246,14 @@
       ctx.font = '700 25px "Pretendard Variable", Pretendard, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(elName(e) + ' ' + EL_HANJA[e], px, rowY);
-      roundRectPath(ctx, px + 92, rowY - 12, 660, 24, 12);
+      var trackX = px + (isEn() ? 150 : 92);
+      var trackW = isEn() ? 600 : 660;
+      roundRectPath(ctx, trackX, rowY - 12, trackW, 24, 12);
       ctx.fillStyle = CARD.line;
       ctx.fill();
-      var fw = c === 0 ? 0 : Math.max(14, Math.round((c / maxCount) * 660));
+      var fw = c === 0 ? 0 : Math.max(14, Math.round((c / maxCount) * trackW));
       if (fw > 0) {
-        roundRectPath(ctx, px + 92, rowY - 12, fw, 24, 12);
+        roundRectPath(ctx, trackX, rowY - 12, fw, 24, 12);
         ctx.fillStyle = barColors[e];
         ctx.fill();
       }
